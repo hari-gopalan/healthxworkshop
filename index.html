@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Health X 26 workshop companion. Learn to write prompts, build an MRI FAQ prototype and get started with coding agents.">
+  <meta name="theme-color" content="#dfba58">
+  <title>A Glimpse into the Future: Building Applications to Solve Everyday Problems</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workshop content</a>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="masthead">
+        <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">✳</span> Health X 26</a>
+        <span>Workshop companion <span class="masthead-divider" aria-hidden="true"></span> 120 min</span>
+      </div>
+      <div class="hero-content">
+        <h1 aria-label="A Glimpse into the Future: Building Applications to Solve Everyday Problems">
+          <span class="hero-intro">A glimpse into the future:</span>
+          <span class="hero-title"><span>Building</span> <span>Applications</span></span>
+          <span class="hero-support">To solve everyday problems</span>
+        </h1>
+        <div class="hero-bottom">
+          <p>Write better prompts, build a small MRI FAQ app, and see how coding agents can help you improve it.</p>
+          <a class="start-link" href="#section-1">Start the workshop <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="section-nav" aria-label="Workshop sections">
+    <div class="wrap nav-inner">
+      <a href="#section-1" aria-label="1. Basic prompt construction" aria-current="location"><span>01</span> <strong>Basic prompts</strong></a>
+      <a href="#section-2" aria-label="2. Activity 1: Build an MRI FAQ"><span>02</span> <strong>Build an MRI FAQ</strong></a>
+      <a href="#section-3" aria-label="3. Introduction to coding agents"><span>03</span> <strong>Coding agents</strong></a>
+      <a href="#section-4" aria-label="4. Activity 2: Build a better version"><span>04</span> <strong>Build a better version</strong></a>
+      <a href="#section-5" aria-label="5. Resources and free learning"><span>05</span> <strong>Resources</strong></a>
+    </div>
+  </nav>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="chapter" id="section-1" aria-labelledby="heading-1">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">01</span><a href="#section-1" aria-label="Direct link to section 1">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-1">Basic prompt construction</h2>
+      <p class="lede">A good prompt gives the AI enough context to produce something you can test. Use these seven elements as a guide and choose the ones that help with your task.</p>
+      <dl class="prompt-parts">
+        <div><dt>Goal</dt><dd>What do you want to create?</dd></div>
+        <div><dt>Audience and context</dt><dd>Who will use it, and why?</dd></div>
+        <div><dt>Inputs</dt><dd>What information or examples should it use?</dd></div>
+        <div><dt>Requirements</dt><dd>What should it do?</dd></div>
+        <div><dt>Boundaries</dt><dd>What should it avoid?</dd></div>
+        <div><dt>Output</dt><dd>What format should it deliver?</dd></div>
+        <div><dt>Checks</dt><dd>How will you evaluate it?</dd></div>
+      </dl>
+      <p>Assigning an expert role can guide tone or perspective. It does not guarantee expertise or accuracy.</p>
+
+      <div class="lesson-block">
+        <h3>From vague to testable</h3>
+        <div class="example-grid">
+          <div class="prompt" data-copy-region>
+            <div class="prompt-head"><h4>Weak prompt</h4><button type="button" data-copy="weak-prompt" aria-label="Copy weak prompt example" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+            <div class="copy-status" role="status"></div>
+            <pre id="weak-prompt" tabindex="0">Make an MRI chatbot.</pre>
+          </div>
+          <div class="prompt" data-copy-region>
+            <div class="prompt-head"><h4>Stronger prompt</h4><button type="button" data-copy="strong-prompt" aria-label="Copy stronger prompt example" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+            <div class="copy-status" role="status"></div>
+            <pre id="strong-prompt" tabindex="0">Build an MRI FAQ for adults preparing for an appointment.
+
+Use short preset answers from verified patient resources and simple keyword rules in a chat interface.
+
+Deliver a single HTML file that runs offline.
+
+Ask for clarification on unfamiliar questions. Refer implant clearance and individual medical questions to the MRI team, and remind users to leave out personal details.
+
+Show how to test a known topic, an unsupported question and an implant question.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-block builder">
+        <h3 id="builder-title">Build your own prompt</h3>
+        <p>Fill in any fields that help. Open the info button beside a field for examples and tips. Your prompt updates as you type and stays on this page until you leave or reload it.</p>
+        <noscript><p>Enable JavaScript to assemble a prompt here. You can still select and copy the examples on this page.</p></noscript>
+        <form aria-labelledby="builder-title" id="prompt-builder" hidden>
+          <div class="builder-fields">
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="goal">Goal</label>
+                <button class="field-info" type="button" aria-label="Help with goal" aria-expanded="false" aria-controls="guide-goal"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-goal" hidden>
+                  <table aria-label="Goal examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Build an app.</td><td>Build an MRI FAQ that helps people find answers to common questions before a scan.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> Start with an action like “build,” “draft,” or “summarize.” Name what you want made and what it should help someone do.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener noreferrer">OpenAI · Describe the result you need<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="goal" rows="2" placeholder="Build an MRI FAQ"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="audience">Audience and context</label>
+                <button class="field-info" type="button" aria-label="Help with audience and context" aria-expanded="false" aria-controls="guide-audience"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-audience" hidden>
+                  <table aria-label="Audience and context examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>This is for everyone.</td><td>Write for adults preparing for their first MRI. They may be reading on a phone and may be unfamiliar with medical terms.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> Name the people, what they already know, and when or where they will use the result. Include only details that change how you would write or design it.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://www.cdc.gov/ccindex/widget.html" target="_blank" rel="noopener noreferrer">CDC · Clear Communication Index<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="audience" rows="2" placeholder="Adults preparing for an appointment"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="inputs">Inputs</label>
+                <button class="field-info" type="button" aria-label="Help with inputs" aria-expanded="false" aria-controls="guide-inputs"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-inputs" hidden>
+                  <table aria-label="Inputs examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Use what you can find online.</td><td>Use RadiologyInfo’s MRI Safety page and the FDA’s MRI patient information. Try fictional questions such as “Will the scan be loud?”</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> List the sources to use or paste a short, relevant excerpt. Label any example as fictional and leave out patient records and identifying details.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Anthropic · Prompting best practices<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Brown et al. · Research on giving models examples<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="inputs" rows="2" placeholder="Verified patient resources"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="requirements">Requirements</label>
+                <button class="field-info" type="button" aria-label="Help with requirements" aria-expanded="false" aria-controls="guide-requirements"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-requirements" hidden>
+                  <table aria-label="Requirements examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Make it easy to use.</td><td>Show suggested questions at the start. Let people tap a suggestion or type a question. Show a preset answer when it matches a topic.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> List the actions someone should be able to take and what they should see next. Use one instruction per line when there are several.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Anthropic · Prompting best practices<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="requirements" rows="2" placeholder="Preset answers and suggested questions"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="boundaries">Boundaries</label>
+                <button class="field-info" type="button" aria-label="Help with boundaries" aria-expanded="false" aria-controls="guide-boundaries"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-boundaries" hidden>
+                  <table aria-label="Boundaries examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Be safe.</td><td>Send individual implant-safety questions to the MRI team. For unclear questions, ask for clarification. Use fictional information throughout.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> Name the situation where the tool should stop or ask for help. Describe exactly what it should do in that situation.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener noreferrer">OpenAI · Set boundaries that matter<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="boundaries" rows="2" placeholder="Refer implant clearance to the MRI team"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="output">Output</label>
+                <button class="field-info" type="button" aria-label="Help with output" aria-expanded="false" aria-controls="guide-output"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-output" hidden>
+                  <table aria-label="Output examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Send me the result.</td><td>Return one complete HTML file called mri-faq.html that I can save and open in a browser without internet access.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> Say what you will receive and how you plan to use it. For a document, this could mean a one-page handout with headings. For this app, specify the filename and how it should run.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener noreferrer">OpenAI · Specify the output<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="output" rows="2" placeholder="One offline HTML file"></textarea>
+            </div>
+            <div class="builder-field">
+              <div class="field-heading">
+                <label for="checks">Checks</label>
+                <button class="field-info" type="button" aria-label="Help with checks" aria-expanded="false" aria-controls="guide-checks"><span aria-hidden="true">i</span></button>
+                <div class="field-guide" id="guide-checks" hidden>
+                  <table aria-label="Checks examples">
+                    <thead><tr><th scope="col">Needs work</th><th scope="col">Stronger</th></tr></thead>
+                    <tbody><tr><td>Make sure it works.</td><td>Try “Will it be loud?” and “Is the scan noisy?” Both should show the answer about sounds. A question about parking should offer the FAQ topics.</td></tr></tbody>
+                  </table>
+                  <p><strong>Tip.</strong> Write a few sample questions and the result you expect for each. Try a different wording, an off-topic question, and any high-stakes case. Run the same checks again after a change.</p>
+                  <ul class="guide-sources" aria-label="Further reading">
+                    <li><a href="https://aclanthology.org/2020.acl-main.442/" target="_blank" rel="noopener noreferrer">Ribeiro et al. · CheckList research on testing behaviour<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <textarea id="checks" rows="2" placeholder="Try an unsupported question"></textarea>
+            </div>
+          </div>
+          <div class="prompt builder-output" data-copy-region>
+            <div class="prompt-head">
+              <label for="assembled-prompt">Your assembled prompt</label>
+              <button type="button" data-copy="assembled-prompt" aria-label="Copy your assembled prompt" disabled hidden>Copy <span aria-hidden="true">⧉</span></button>
+            </div>
+            <div class="copy-status" role="status"></div>
+            <textarea id="assembled-prompt" rows="7" readonly placeholder="Your prompt will appear here."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <details>
+        <summary>See an example of a focused revision</summary>
+        <dl class="prompt-parts">
+          <div><dt>Observed</dt><dd>“How noisy is it?” returns the general MRI answer.</dd></div>
+          <div><dt>Expected</dt><dd>That phrasing should open the preset answer about scan sounds.</dd></div>
+          <div><dt>Revision</dt><dd>Add “noisy” as a match for the sounds topic and keep the other rules intact.</dd></div>
+          <div><dt>Repeat testing</dt><dd>Try “How noisy is it?” and “What will I hear?” again, then check an unrelated question still gets the fallback.</dd></div>
+        </dl>
+      </details>
+      <aside class="callout"><strong>Healthcare reminder</strong><p>Use fictional examples, follow your institution’s policies, and verify medical content with authoritative sources and an appropriate clinical reviewer. Keep patient records and personal details out of AI tools and the prototype.</p></aside>
+      </div>
+    </section>
+    <section class="chapter" id="section-2" aria-labelledby="heading-2">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">02</span><a href="#section-2" aria-label="Direct link to section 2">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-2">Activity 1: Build an MRI FAQ</h2>
+      <p class="lede">Use your preferred AI chatbot to create a working MRI FAQ app using preset answers. You do not need a coding agent for this activity.</p>
+      <ol class="steps">
+        <li>Open your preferred approved AI chat tool.</li>
+        <li>Copy the starter prompt.</li>
+        <li>Generate and run the app.</li>
+        <li>Test it.</li>
+        <li>Request one focused improvement.</li>
+      </ol>
+      <p>Previews, file generation and free usage limits vary by tool, account and settings.</p>
+
+      <div class="prompt lesson-block" data-copy-region>
+        <div class="prompt-head"><h3>Starter prompt</h3><button type="button" data-copy="activity-1-prompt" aria-label="Copy Activity 1 starter prompt" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+        <div class="copy-status" role="status"></div>
+        <pre id="activity-1-prompt" tabindex="0">Build a working, lightweight MRI FAQ app for adults. Make it look like a polished chat interface with helpful illustrations and subtle motion.
+
+The app must use preset answers and simple keyword rules. It must not call an AI model or external service.
+
+Include these topics:
+- What is MRI?
+- Preparing for the appointment.
+- Metal, implants and medical devices.
+- Sounds and sensations during the scan.
+- Anxiety and claustrophobia.
+- Contrast injections.
+- What happens afterward and how results are shared.
+
+INTERACTION
+Show a welcoming message and suggested question buttons. Let users click a question or type their own. Match typed questions to relevant preset answers using keywords. Offer related questions after each answer.
+
+If a question is unclear, matches several topics or is unsupported, ask for clarification or offer topic buttons. Never invent an answer. Include a Start again button.
+
+DESIGN
+Use an adult editorial style with warm neutral backgrounds, dark readable text, restrained accent colours, generous spacing and clear typography. Avoid cartoon mascots, emojis, excessive gradients and decorative clutter.
+
+Add simple built-in illustrations relevant to the answers, such as an MRI scanner, hearing protection and an appointment checklist. Include gentle message entrance animations and a short scanner illustration animation. Respect reduced-motion preferences. Do not autoplay audio.
+
+HEALTHCARE CONTENT
+Use clear, concise general information based on authoritative patient resources such as RadiologyInfo.org and the FDA. If you can browse, verify the information and include source links. If you cannot browse, clearly flag the content for verification.
+
+Explain that MRI uses a strong magnet and radio waves rather than ionizing radiation. Do not determine whether someone’s implant is safe, give individual preparation or medication instructions, or promise an experience or result timing. Direct these questions to the MRI team.
+
+Display: Learning prototype: clinical review required before patient use.
+
+TECHNICAL REQUIREMENTS
+Deliver one complete HTML file with embedded CSS and JavaScript. It must run offline without installation, libraries, remote images, accounts, analytics or network requests. Do not save messages or collect personal information. Display a reminder to avoid entering personal or medical details.
+
+Make it work on phones and computers, with keyboard navigation, visible focus indicators and readable contrast.
+
+If your chat tool supports interactive previews, show the working app there. Also provide the complete HTML so I can save it as mri-faq.html and open it in a browser.
+
+Implement the app now rather than just describing it. Then explain how to open it and give me five short tests, including an unsupported question and a question about implant safety.</pre>
+      </div>
+
+      <div class="lesson-block" id="mri-explainer-versions">
+        <h3>Explore the presenter’s versions</h3>
+        <div class="version-picker" hidden>
+          <label for="mri-version">MRI explainer version</label>
+          <select id="mri-version" aria-controls="mri-explainer mri-explainer-v2 mri-explainer-v3">
+            <option value="mri-explainer">V1 · Preset FAQ</option>
+            <option value="mri-explainer-v2">V2 · Feedback and demo inbox</option>
+            <option value="mri-explainer-v3">V3 · Web-search consent demo</option>
+          </select>
+        </div>
+        <div class="version-panel" id="mri-explainer">
+          <h4>V1 · Preset FAQ</h4>
+          <p>Choose a topic or type a fictional question to see how <em>MRI, explained</em> responds. Leave out personal and medical details.</p>
+          <details class="demo-preview">
+            <summary>Open interactive MRI explainer V1</summary>
+            <iframe class="demo-frame" title="MRI, explained — interactive workshop prototype" src="./assets/mri-explainer-v1.html" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+          </details>
+          <a class="demo-download" href="./assets/mri-explainer-v1.html" download="MRI Explainer V1.html">Download MRI Explainer V1 <span>(HTML)</span></a>
+          <p>This version uses the <a href="#activity-1-prompt">starter prompt above</a>.</p>
+          <p class="demo-note">Learning prototype. Clinical review required before patient use.</p>
+        </div>
+        <div class="version-panel" id="mri-explainer-v2">
+          <h4>V2 · Feedback and demo inbox</h4>
+          <p>Compare this version with V1. Try rating an answer or sending a fictional, off-topic question to the demo inbox. Open <strong>Demo inbox</strong> inside the app to review the submission and try adding a fictional answer.</p>
+          <details class="demo-preview">
+            <summary>Open interactive MRI explainer V2</summary>
+            <iframe class="demo-frame" title="MRI, explained V2 — interactive workshop prototype" src="./assets/mri-explainer-v2.html" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+          </details>
+          <a class="demo-download" href="./assets/mri-explainer-v2.html" download="MRI Explainer V2.html">Download MRI Explainer V2 <span>(HTML)</span></a>
+          <p class="demo-note">Learning prototype. Clinical review required before patient use. Demo submissions stay on this device and clear on reload. Use fictional questions and feedback.</p>
+          <div class="prompt" data-copy-region>
+            <div class="prompt-head"><h4>My V2 upgrade prompt</h4><button type="button" data-copy="v2-upgrade-prompt" aria-label="Copy V2 upgrade prompt" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+            <div class="copy-status" role="status"></div>
+            <pre id="v2-upgrade-prompt" tabindex="0">Upgrade the existing MRI FAQ HTML app to Version 2.
+
+- Use GPT image generation to create polished, adult-appropriate MRI illustrations. Animate the artwork with subtle, purposeful motion using available motion-graphics skills. Support reduced-motion preferences.
+- Add thumbs-up and thumbs-down controls to each answer. A thumbs-down should invite a reason and optional written feedback.
+- When no suitable answer exists, offer to submit the question to a clearly labeled **demo administrator inbox**.
+- Add a demo administrator view to review unanswered questions and feedback, draft answers, and update the session’s knowledge bank.
+
+Preserve the rule-based FAQ, responsive layout, keyboard accessibility and healthcare safeguards. Keep everything self-contained and offline. Clearly state that submissions are simulated, remain on the device, and reset on reload. Do not collect personal information or send data externally.
+
+Deliver the complete working HTML file and verify the question-submission, feedback and knowledge-update workflows.</pre>
+          </div>
+        </div>
+        <div class="version-panel" id="mri-explainer-v3">
+          <h4>V3 · Web-search consent demo</h4>
+          <p>Ask a fictional question outside the FAQ to see the screen asking permission to share it. The supplied app expects a separate search service. Live search is disconnected in this workshop, and the preset FAQ, ratings and demo inbox still work.</p>
+          <details class="demo-preview">
+            <summary>Open interactive MRI explainer V3</summary>
+            <iframe class="demo-frame" title="MRI, explained V3 — interactive workshop prototype" src="./assets/mri-guide-v3/index.html" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+          </details>
+          <a class="demo-download" href="./assets/mri-guide-v3.zip" download="MRI Explainer V3.zip">Download MRI Explainer V3 <span>(ZIP)</span></a>
+          <p class="demo-note">Learning prototype. Clinical review required before patient use. The ZIP contains the static demo. Extract it and open <code>index.html</code>.</p>
+          <div class="prompt" data-copy-region>
+            <div class="prompt-head"><h4>My V3 upgrade prompt</h4><button type="button" data-copy="v3-upgrade-prompt" aria-label="Copy V3 upgrade prompt" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+            <div class="copy-status" role="status"></div>
+            <pre id="v3-upgrade-prompt" tabindex="0">Upgrade the MRI FAQ with an optional browser-only web-summary feature compatible with GitHub Pages. Do not create a backend.
+
+Keep the preset FAQ as the first source. When no answer matches, offer to search trusted websites and summarize the results inside the chat.
+
+Use a provider that explicitly supports browser requests, web search and summarized answers. Let each user supply their own API key for the session. Never include a shared key in the repository, save keys in browser storage, or send them anywhere except the chosen provider. Explain that browser-side keys remain exposed to the browser environment and recommend a restricted, disposable key.
+
+Search only RadiologyInfo.org, FDA and NHS sources. Label results “From the web · AI summary · Not clinically reviewed” and show source links and the retrieval date. Label preset answers “From this site’s FAQ.”
+
+Require confirmation before sharing a question externally. Preserve ratings, negative-feedback reasons and demo administrator review. Never automatically add generated answers to the FAQ or provide individual MRI safety clearance.
+
+Verify current provider support and free allowances before implementation. Do not bypass browser restrictions, use public CORS proxies, invent citations or simulate live results. If a secure, supported browser-only integration is unavailable, explain the limitation and leave the existing FAQ working.
+
+Deliver the updated files, setup instructions and tests for successful search, missing keys, unsupported questions, provider errors and usage limits.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Open your app</h3>
+        <ol class="steps open-app-steps">
+          <li><strong>Try it inside the AI tool.</strong> If your tool offers an interactive browser preview, open it and try the question buttons. Some tools also offer an <strong>Open in browser</strong> button for the generated app.</li>
+          <li><strong>Save the generated HTML file and open it directly.</strong> If your tool provides an HTML file, use <strong>Download</strong>, <strong>Export as HTML</strong>, or <strong>Save As</strong> when offered. Save it as <code>mri-faq.html</code>. Double-click the file in Downloads, or right-click it and choose <strong>Open with</strong> and your browser.</li>
+          <li><strong>Copy and save the code manually.</strong> If the tool only displays code, copy the complete HTML without the surrounding Markdown code fences.
+            <details>
+              <summary>Save the copied HTML on Windows or Mac</summary>
+              <dl class="prompt-parts">
+                <div><dt>Windows</dt><dd>Paste the HTML into Notepad. Choose <strong>File → Save As</strong>, set <strong>Save as type</strong> to <strong>All files</strong> and save as <code>mri-faq.html</code> with UTF-8 encoding. Double-click it in File Explorer.</dd></div>
+                <div><dt>Mac</dt><dd>In TextEdit, choose <strong>Format → Make Plain Text</strong> before pasting. Save as <code>mri-faq.html</code>. If prompted about the extension, choose <strong>Use .html</strong>. Open the file from Finder in your browser.</dd></div>
+              </dl>
+              <p>Check the full filename. If it ends in <code>.html.txt</code>, rename it to remove the final <code>.txt</code>. Show file extensions in File Explorer or Finder if needed.</p>
+            </details>
+          </li>
+        </ol>
+        <details>
+          <summary>Troubleshoot if you get stuck</summary>
+          <dl class="prompt-parts">
+            <div><dt>Only a description</dt><dd>Ask for the full working HTML in a single code block, including the CSS and JavaScript.</dd></div>
+            <div><dt>No interactive preview</dt><dd>Download the generated HTML and open it directly. If your tool only displays code, use the manual save steps above.</dd></div>
+            <div><dt>Free usage limit</dt><dd>Keep any code you already generated and test it offline. If you have no working file, pair with someone, follow the presenter’s demo, or resume when your provider resets access.</dd></div>
+            <div><dt>Phone only</dt><dd>Use an interactive preview if offered. If it is unavailable, pair with a laptop user or follow the demo and record your test results and proposed improvement.</dd></div>
+          </dl>
+        </details>
+      </div>
+
+      <div class="lesson-block">
+        <h3>Test before you revise</h3>
+        <ul class="checks">
+          <li>Topic buttons show the intended answers.</li>
+          <li>Typed questions match appropriate topics.</li>
+          <li>Unsupported or ambiguous questions receive useful fallbacks.</li>
+          <li>Implant questions never produce individual MRI clearance.</li>
+          <li>Restart, mobile layout and keyboard navigation work.</li>
+        </ul>
+        <div class="prompt" data-copy-region>
+          <div class="prompt-head"><h4>Improvement prompt</h4><button type="button" data-copy="improvement-prompt" aria-label="Copy Activity 1 improvement prompt" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
+          <div class="copy-status" role="status"></div>
+          <pre id="improvement-prompt" tabindex="0">I observed [problem]. I expected [behaviour]. Update the application to address this. Preserve the working features, explain your changes and give me checks to repeat.</pre>
+        </div>
+        <aside class="callout"><strong>Reflect</strong><p>What did you change, and what evidence shows it improved the app?</p></aside>
+      </div>
+      </div>
+    </section>
+    <section class="chapter" id="section-3" aria-labelledby="heading-3">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">03</span><a href="#section-3" aria-label="Direct link to section 3">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-3">Introduction to coding agents</h2>
+      <p class="lede">Ordinary AI chat can generate code you copy and run. A coding agent can also work with project files, run tools and help test changes when its environment and permissions allow.</p>
+      <p>Claude Code and OpenAI Codex are coding agents. VS Code is an editor where AI coding tools can operate. CLI means <em>command-line interface</em>, where you type commands in a terminal. These routes overlap because one agent can have a desktop, editor and terminal interface.</p>
+
+      <div class="lesson-block">
+        <h3 id="routes-title">Choose a route</h3>
+        <p id="routes-help">Scroll the table sideways if needed. On a keyboard, focus the table region and use the arrow keys.</p>
+        <div class="table-scroll" role="region" tabindex="0" aria-labelledby="routes-title" aria-describedby="routes-help">
+          <table>
+            <caption class="visually-hidden">Comparison of five ways to build with AI</caption>
+            <thead>
+              <tr><th scope="col">Route</th><th scope="col">What it is</th><th scope="col">Who it suits</th><th scope="col">Advantages</th><th scope="col">Tradeoffs</th><th scope="col">Setup effort</th><th scope="col">Account and access</th><th scope="col">Official documentation</th><th scope="col">Beginner video or tutorial</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#route-a">A. Ordinary AI chat</a></th>
+                <td>Chat-generated code, with a preview where supported.</td><td>First-time builders.</td><td>Fast start with a familiar chat interface.</td><td>You may need to save, run and test the code yourself.</td><td>Low</td>
+                <td>Varies by provider. Claude Artifacts is available on Free with the required setting enabled. Usage limits apply.</td>
+                <td><a href="https://claude.com/features/artifacts">Claude Artifacts</a></td>
+                <td><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Anthropic’s guide to using Artifacts</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#route-b">B. Claude Code on desktop</a></th>
+                <td>The Code tab in Claude Desktop.</td><td>People who prefer a visual workspace.</td><td>Review file changes and run or preview a project in one place.</td><td>Requires an install and permission decisions.</td><td>Moderate</td>
+                <td>Sign in with an eligible paid Claude plan. Workspace settings may apply.</td>
+                <td><a href="https://code.claude.com/docs/en/desktop">Claude Code desktop documentation</a></td>
+                <td><a href="https://www.youtube.com/watch?v=zrcCS9oHjtI">Claude Code on desktop</a> (Anthropic, YouTube). Use the <a href="https://code.claude.com/docs/en/desktop-quickstart">desktop quickstart</a> for current steps.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#route-c">C. OpenAI Codex</a></th>
+                <td>The coding agent in the ChatGPT desktop app, with cloud coding available on the web for eligible accounts.</td><td>People with ChatGPT access who want an agent to work on a project.</td><td>Inspect edits and choose where a task runs, where available.</td><td>Cloud work may need an environment or repository connection.</td><td>Low to moderate</td>
+                <td>ChatGPT sign-in. Limited desktop use on Free is subject to rollout. Web access and limits vary by plan. <a href="https://learn.chatgpt.com/docs/pricing">Check Codex plan access</a>.</td>
+                <td><a href="https://learn.chatgpt.com/docs/environments/modes">Codex environments</a></td>
+                <td><a href="https://learn.chatgpt.com/docs/app">OpenAI’s desktop app quickstart</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#route-d">D. VS Code with AI</a></th>
+                <td>VS Code with GitHub Copilot, Claude Code or Codex.</td><td>People learning to read and edit project files.</td><td>See the source and the assistant side by side.</td><td>Editor controls, extensions and account setup take practice.</td><td>Moderate</td>
+                <td>VS Code is free. Copilot Free has limits and requires sign-in. Claude Code and Codex extensions have separate access terms.</td>
+                <td><a href="https://code.visualstudio.com/docs/setup/copilot">Copilot setup</a><br><a href="https://code.claude.com/docs/en/vs-code">Claude Code extension</a><br><a href="https://learn.chatgpt.com/docs/ide">Codex extension</a></td>
+                <td><a href="https://code.visualstudio.com/docs/agents/quickstart?agent-surface=chat-view">Microsoft’s first agent task in VS Code</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#route-e">E. Terminal / CLI</a></th>
+                <td>Claude Code or Codex started from a terminal.</td><td>People comfortable with folders and shell commands.</td><td>Run alongside local development commands and tests.</td><td>More setup and responsibility for commands and permissions.</td><td>Higher</td>
+                <td>Claude Code requires an eligible plan or configured Console/cloud access. Codex CLI requires eligible ChatGPT or API access. API billing is separate.</td>
+                <td><a href="https://code.claude.com/docs/en/quickstart">Claude Code CLI</a><br><a href="https://learn.chatgpt.com/docs/cli">Codex CLI</a></td>
+                <td><a href="https://academy.claude.com/courses/claude-code-101">Claude Code 101</a> (Anthropic). The Codex CLI guide includes its own quickstart.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lesson-block route-list">
+        <h3>How to start</h3>
+        <details id="route-a"><summary>A. Ordinary AI chat and previews</summary><p>Open your approved chat tool and paste the Activity 1 prompt. Try the preview if offered. Save the complete HTML and verify it in your browser.</p></details>
+        <details id="route-b"><summary>B. Claude Code through Claude Desktop</summary><p>Install Claude Desktop for your system. Sign in, choose the Code tab, and open a dedicated practice folder in a local session. Start with a plan and review the proposed changes.</p></details>
+        <details id="route-c"><summary>C. OpenAI Codex in ChatGPT</summary><p>In the ChatGPT desktop app, select Codex from the product menu and open a practice folder. If you have Codex cloud access on the web, choose an available practice environment and check which files it can access.</p></details>
+        <details id="route-d"><summary>D. VS Code with an AI coding tool</summary><p>Install VS Code and open a practice folder. Enable GitHub Copilot or install an approved extension such as Claude Code or Codex. Sign in, open its chat panel, and ask it to explain the project before making one small change.</p></details>
+        <details id="route-e"><summary>E. Terminal / CLI with Claude Code or Codex</summary><p>Follow one official CLI quickstart for your operating system. Open your practice folder in a terminal, run <code>claude</code> or <code>codex</code>, sign in, and ask for a plan. Review commands before the agent runs them.</p></details>
+      </div>
+
+      <div class="lesson-block">
+        <h3>A workflow you can repeat</h3>
+        <ol class="steps">
+          <li>Open a dedicated project with fictional content.</li>
+          <li>Describe the outcome and ask for a plan.</li>
+          <li>Review proposed changes and permissions.</li>
+          <li>Run the application.</li>
+          <li>Test the actual behaviour.</li>
+          <li>Preserve a working version before further changes.</li>
+        </ol>
+        <p>File review shows what the agent changed. Permission review helps you control what it can read, edit or run. Testing the app yourself gives you evidence that the change works. Save a copy or make a Git commit so you can return to that version.</p>
+      </div>
+      </div>
+    </section>
+    <section class="chapter" id="section-4" aria-labelledby="heading-4">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">04</span><a href="#section-4" aria-label="Direct link to section 4">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-4">Activity 2: Build a better version</h2>
+      <p class="lede">Activity 2 materials will be added here.</p>
+      <!-- Replace the matching placeholder text below when the presenter supplies the materials. -->
+      <dl class="placeholder-list">
+        <div id="activity-2-objective"><dt>Objective</dt><dd>To be added</dd></div>
+        <div id="activity-2-demo"><dt>Presenter demonstration</dt><dd>To be added</dd></div>
+        <div id="activity-2-brief"><dt>Improved app brief</dt><dd>To be added</dd></div>
+        <div id="activity-2-prompt-1"><dt>Prompt 1</dt><dd>To be added</dd></div>
+        <div id="activity-2-prompt-2"><dt>Prompt 2</dt><dd>To be added</dd></div>
+        <div id="activity-2-prompt-3"><dt>Prompt 3</dt><dd>To be added</dd></div>
+        <div id="activity-2-checklist"><dt>Success checklist</dt><dd>To be added</dd></div>
+        <div id="activity-2-project"><dt>Example project or download</dt><dd>To be added</dd></div>
+      </dl>
+      </div>
+    </section>
+    <section class="chapter" id="section-5" aria-labelledby="heading-5">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">05</span><a href="#section-5" aria-label="Direct link to section 5">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-5">Resources and free learning</h2>
+      <p class="lede">Start with AI literacy, try a small build, then practise checking the result.</p>
+      <p class="checked-date">Links last checked <time datetime="2026-11-27">November 27, 2026</time>. Course and documentation access is separate from accounts, subscriptions or usage credits needed to run an AI tool.</p>
+      <div class="resource-group">
+        <h3>Start here <span>Basic prompting and AI literacy</span></h3>
+        <ul class="resources">
+          <li><h4><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">Claude Academy · AI Fluency: Framework and foundations</a></h4><p>Practise describing work, judging outputs and deciding what to delegate.</p><p class="resource-meta">Beginner · Free course. Free Claude account saves progress. No paid software required to study.</p></li>
+          <li><h4><a href="https://academy.openai.com/pages/courses">OpenAI Academy · Courses</a></h4><p>Start with the Apply AI at Work pathway for prompting, reviewing outputs and everyday practice.</p><p class="resource-meta">Beginner · Public overview and free Academy sign-up. Individual course access and tool requirements can vary. Paid software is unnecessary to browse the overview.</p></li>
+          <li><h4><a href="https://www.elementsofai.com/">Elements of AI · Introduction to AI</a></h4><p>Learn what AI can do and where it falls short through short readings and exercises from the University of Helsinki and MinnaLearn.</p><p class="resource-meta">Beginner · Free course. Account requirements for exercises were unverified. No paid software required.</p></li>
+        </ul>
+      </div>
+      <div class="resource-group">
+        <h3>Next <span>Build applications and use coding agents</span></h3>
+        <ul class="resources">
+          <li><h4><a href="https://academy.claude.com/courses/claude-code-101">Claude Academy · Claude Code 101</a></h4><p>Learn how the agent uses project context, how to steer it and how to review its work.</p><p class="resource-meta">Beginner to coding agents · Free course. Free Claude account saves progress. Hands-on Claude Code use needs eligible Claude Code access.</p></li>
+          <li><h4><a href="https://code.visualstudio.com/docs/agents/overview">Microsoft · Build with AI in VS Code</a></h4><p>Choose an editor workflow, then use the linked quickstart to build and test a small web app.</p><p class="resource-meta">Beginner to intermediate · Free reading, no account to read. VS Code is free. VS Code’s Copilot exercises use a signed-in account and its Copilot allowance.</p></li>
+          <li><h4><a href="https://code.claude.com/docs/en/quickstart">Anthropic · Claude Code quickstart</a></h4><p>Set up the CLI, explore a project and make your first focused change.</p><p class="resource-meta">Intermediate · Free public documentation, no account to read. Practice requires an eligible plan or configured Console or cloud-provider access.</p></li>
+          <li><h4><a href="https://learn.chatgpt.com/docs/quickstart">OpenAI · ChatGPT and Codex quickstart</a></h4><p>Find the current desktop and web entry points and links to the CLI and editor extension.</p><p class="resource-meta">Beginner · Free public documentation, no account to read. Practice requires eligible ChatGPT or API access and is subject to plan limits or billing.</p></li>
+          <li><h4><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs · Configure a GitHub Pages publishing source</a></h4><p>Publish a static practice site from a branch and update it by pushing changes.</p><p class="resource-meta">Beginner to intermediate · Free public documentation, no account to read. Publishing requires a GitHub account and repository access. Eligible public repositories can use GitHub Free.</p></li>
+        </ul>
+      </div>
+      <div class="resource-group">
+        <h3>Continue <span>Testing, accessibility and responsible healthcare use</span></h3>
+        <ul class="resources">
+          <li><h4><a href="https://www.w3.org/WAI/test-evaluate/preliminary/">W3C WAI · Easy Checks – A First Review of Web Accessibility</a></h4><p>Start testing headings, keyboard operation, focus, contrast and zoom.</p><p class="resource-meta">Beginner · Free public guide. No account or paid software required.</p></li>
+          <li><h4><a href="https://www.radiologyinfo.org/en/info/safety-mr">RadiologyInfo.org · MRI Safety</a></h4><p>Review patient-facing information on MRI safety, metal, implants and contrast.</p><p class="resource-meta">General audience · Free public reading. No account or paid software required.</p></li>
+          <li><h4><a href="https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks">U.S. FDA · MRI Benefits and Risks</a></h4><p>Cross-check general MRI benefits, risks and safety language before clinical review.</p><p class="resource-meta">General audience · Free public reading. No account or paid software required.</p></li>
+        </ul>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Health X 26 <span aria-hidden="true">/</span> Workshop companion</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
