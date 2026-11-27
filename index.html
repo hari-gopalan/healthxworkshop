@@ -529,148 +529,167 @@ Deliver the updated files, setup instructions and tests for successful search, m
 
       <div class="lesson-block" id="activity-2-prompt-1">
         <h3>Prompt 1 · The starting brief</h3>
-        <p>A long, specific brief gives the agent the full picture up front: layout, data, safety limits, delivery format and what to test.</p>
+        <p>Each prompt follows the same structure: a <strong>role</strong>, the <strong>context</strong> and <strong>goal</strong>, numbered <strong>requirements</strong>, firm <strong>constraints</strong>, the <strong>deliverables</strong>, and a <strong>definition of done</strong> that tells the agent how to test and report its work. The first prompt also asks for a plan before any code, so you can catch a misunderstanding early.</p>
         <div class="prompt" data-copy-region>
           <div class="prompt-head"><h4>Activity 2 prompt 1</h4><button type="button" data-copy="activity-2-prompt-1-text" aria-label="Copy Activity 2 prompt 1" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
           <div class="copy-status" role="status"></div>
-          <pre id="activity-2-prompt-1-text" tabindex="0">Build a polished MRI booking and patient preparation demo called “MRI explained”. If you have a layout reference image, attach it and ask the agent to follow it.
+          <pre id="activity-2-prompt-1-text" tabindex="0">ROLE
+You are a senior front-end engineer and accessibility specialist building a healthcare demo for a workshop.
 
-Use a clean white and pale mint design, dark readable text, forest-green buttons, thin borders, restrained rounded corners and generous whitespace. Make it responsive and keyboard accessible. Add subtle transitions with reduced-motion support.
+CONTEXT
+Booking an MRI usually means phone calls, protocol checks by staff and generic preparation leaflets. This demo shows how booking and preparation could work in one place. It will be shown to clinicians and published on GitHub Pages. It must never be mistaken for a real service.
 
-Use fictional patient data and sample protocols throughout. Display a small “Demo” label.
+GOAL
+Build a static MRI booking and patient preparation demo called “MRI explained”. If you have a layout reference image, attach it and follow it closely.
 
-1. FIND REQUISITION
+REQUIREMENTS
+1. Find requisition
+   - A focused screen with a requisition-number field and a “Find requisition” button.
+   - Below the button, an underlined text link (not a button): “Or upload a requisition”. It opens a file picker. Never read, send or store the file. Instead, offer a clearly labelled sample referral.
+   - Include fictional referrals, for example DEMO-024: Alex Morgan, MRI lumbar spine, referred by Dr. Taylor Chen. Show a helpful message for unknown numbers.
 
-Start with a focused screen titled “Find your requisition”.
+2. Protocol matching
+   - Match the referral to a small local library of sample protocols using explicit rules (examination plus body region). Show the protocol, the reason for the match and its source.
+   - Require a simulated staff-review confirmation before booking. If nothing matches, show “Staff review required” and block booking.
 
-Include:
-- A note: “Search is available for internal referring providers only.”
-- A labeled requisition-number field.
-- A primary “Find requisition” button.
-- An underlined text link directly beneath it: “Or upload a requisition”. This must look like a text link, not a button.
+3. Calendar booking
+   - Requisition summary at the top, calendar on the left, appointment summary on the right, times below the calendar.
+   - Date states: available (green), limited (yellow), unavailable (red) and outside the booking period (grey). Add a legend. Colour must never be the only cue.
+   - Use real dates with month navigation and fictional availability. Unavailable dates can’t be selected. Keep “Confirm and book” disabled until a valid date and time are chosen.
 
-Provide several fictional internal referrals, including DEMO-024 for Alex Morgan, referred by Dr. Taylor Chen for an MRI lumbar spine.
+4. Confirmation and preparation
+   - Show the booking, examination, date, time and fictional location.
+   - Show sample preparation content linked to the protocol, a checklist and relevant FAQs.
 
-Handle unknown requisition numbers with a helpful message.
+5. Question guide
+   - A launcher in the bottom-right corner opens a rule-based FAQ helper: suggested questions, keyword matching and a clear fallback.
+   - Label answers “From this site’s FAQ” and show the source. Add thumbs-up and thumbs-down feedback, with a reason after thumbs-down.
+   - Send unanswered questions to a clearly labelled, session-only demo administrator inbox.
+   - Optionally, prepare an AI integration point that is disabled by default.
 
-The upload link should open a file picker for a fictional requisition. Clearly explain that this is a simulated upload: do not transmit or store the file. After selection, offer to load an explicitly labeled sample referral rather than pretending to extract its contents.
+DESIGN
+White and pale-mint surfaces, dark readable text, forest-green buttons, thin borders, restrained rounding and generous whitespace. Responsive from 320 px. Subtle transitions that respect prefers-reduced-motion. WCAG 2.1 AA contrast and visible focus.
 
-2. PROTOCOL MATCHING
+CONSTRAINTS
+- Static HTML, CSS and JavaScript only. Relative paths and local assets. No backend, accounts, analytics, API keys or real patient data.
+- Keep referrals, protocol rules, availability, preparation content and FAQs in one clearly commented data file.
+- Never invent fasting, medication, contrast or sedation instructions. Never imply that matching decides clinical appropriateness or implant safety.
+- Show a “Demo” label and “Learning prototype: clinical review required before patient use.” State that bookings, uploads and inbox items reset on reload.
 
-After finding a referral, show a brief requisition summary and match it against a small local library of sample MRI protocols.
+DELIVERABLES
+1. Before writing code, a short plan: file structure, data model and any assumptions.
+2. The complete working files.
+3. A README covering local use, GitHub Pages publishing and how to edit the data.
 
-Use explicit rules based on the requested examination and body region. Show the suggested protocol, the matching reason and its source/version.
-
-Require a simulated staff-review confirmation before booking. Never imply that matching determines clinical appropriateness, contrast requirements or implant safety. If no protocol matches, show “Staff review required” and prevent booking until a sample protocol is selected and reviewed.
-
-3. CALENDAR BOOKING
-
-After protocol review, show the booking layout from the reference:
-- Requisition summary across the top.
-- Calendar on the left.
-- Appointment summary on the right.
-- Available times beneath the calendar.
-
-Use:
-- Green: available.
-- Yellow: limited availability.
-- Red: unavailable.
-- Gray: outside the bookable period.
-
-Include a visible legend and accessible labels so colour is not the only indication. Use real calendar dates and working month navigation. Unavailable dates must not be selectable.
-
-Selecting a date updates the available times. Selecting a time updates the appointment summary. Disable “Confirm and book” until a valid date and time are selected.
-
-Use fictional availability. Do not show real charges or request payment.
-
-4. BOOKING CONFIRMATION AND PATIENT PREPARATION
-
-After confirmation, display:
-- A booking confirmation.
-- Examination, appointment date, time and fictional location.
-- Preparation information associated with the reviewed sample protocol.
-- A checklist and relevant MRI FAQs.
-- A way to return to the appointment details.
-
-Do not invent fasting, medication, contrast or sedation instructions. Use clearly labeled sample preparation content that directs patients to their MRI team’s specific instructions.
-
-Display: “Learning prototype: clinical review required before patient use.”
-
-5. BOTTOM-RIGHT QUESTION GUIDE
-
-Include a compact chat launcher in the bottom-right corner. On mobile, keep it from obstructing booking controls.
-
-Start with a rule-based FAQ:
-- Suggested question buttons.
-- Simple keyword matching.
-- Clear fallback when no answer matches.
-- Labels identifying answers as “From this site’s FAQ”.
-- Source references.
-- Thumbs-up/down feedback, with a reason and optional comments after thumbs-down.
-
-Allow unanswered questions and feedback to enter a clearly labeled, session-only demo administrator inbox. Nothing is sent to real administrators.
-
-If time permits, prepare an optional AI integration point, disabled by default. Do not expose API keys, claim live AI is connected, or simulate generated results. Complete the booking workflow before adding AI.
-
-TECHNICAL DELIVERY
-
-Build a static application compatible with GitHub Pages using HTML, CSS and JavaScript. Use relative paths and local assets. No backend, account system, analytics or real patient data.
-
-Keep referrals, protocol rules, availability, preparation content and FAQs in clearly organized editable data. State that bookings, uploads and administrator actions are simulations and reset on reload.
-
-Deliver the complete working files and a README with local-use and GitHub Pages publishing instructions.
-
-Test valid and invalid requisition searches, simulated uploads, unmatched protocols, staff-review gating, calendar navigation, unavailable dates, time selection, booking confirmation, preparation matching, FAQ feedback, mobile layout and keyboard access. Report any checks you could not perform.</pre>
+DEFINITION OF DONE
+Test and report pass or fail for:
+- valid and invalid searches and the simulated upload
+- unmatched protocols and staff-review gating
+- calendar navigation, unavailable dates and time selection
+- booking, preparation content and FAQ feedback
+- keyboard-only use and a 375 px phone layout
+List anything you could not test.</pre>
         </div>
       </div>
 
       <div class="lesson-block" id="activity-2-prompt-2">
         <h3>Prompt 2 · Make it patient-facing</h3>
-        <p>After trying version one, the presenter noticed it read like a staff tool. This prompt changes the audience and removes anything that looks like a back end.</p>
+        <p>A follow-up prompt only needs what changed. Say what you observed, what to change, what to keep, and how the agent should prove it worked.</p>
         <div class="prompt" data-copy-region>
           <div class="prompt-head"><h4>Activity 2 prompt 2</h4><button type="button" data-copy="activity-2-prompt-2-text" aria-label="Copy Activity 2 prompt 2" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
           <div class="copy-status" role="status"></div>
-          <pre id="activity-2-prompt-2-text" tabindex="0">Make this a patient-facing self-scheduling app. Rename it from “MRI explained” to “MRI self-scheduling”.
+          <pre id="activity-2-prompt-2-text" tabindex="0">ROLE
+Continue as the same front-end engineer on this MRI booking demo.
 
-Find your referral:
-- Make the requisition number optional.
-- Add last name, first name and date of birth. Last name and date of birth are required; first name is optional.
-- If a requisition number is entered, hide the name fields and only ask the patient to confirm their date of birth.
-- Use a date field with a drop-down calendar for date of birth.
-- Show the same “not found” message for any wrong combination, so the page never reveals which details exist.
+CONTEXT
+I tested version 1. It reads like a staff tool, but it is meant for patients. Patients should never see internal processes or system details.
 
-Remove every reference to staff processes, including protocol review and the administrator inbox. Remove anything that looks like a back end, such as rule IDs, protocol codes, versions and library names. Keep protocol matching behind the scenes: if a scan can’t be booked online, ask the patient to call instead.
+GOAL
+Turn it into a patient-facing self-scheduling app without breaking the booking flow.
 
-Keep the fictional data, accessibility, reduced-motion support and GitHub Pages compatibility. Re-run the earlier tests and add tests for the new search rules.</pre>
+CHANGES
+1. Rename the app from “MRI explained” to “MRI self-scheduling”.
+2. Find your referral:
+   - Make the requisition number optional.
+   - Add last name (required), first name (optional) and date of birth (always required).
+   - When a requisition number is entered, hide the name fields and only ask the patient to confirm their date of birth.
+   - Use a native date field with a calendar picker. Reject future dates.
+   - Any wrong combination shows the same “We couldn’t find a referral” message, so the page never reveals which details exist.
+3. Remove all staff-facing content: the protocol review step, staff confirmations and the administrator inbox.
+4. Remove anything that looks like a back end: rule IDs, protocol codes, version numbers, library names and source labels.
+5. Keep protocol matching hidden. If a scan can’t be booked online, show “Please call us to book this scan”.
+6. Rewrite wording in plain language for patients, for example “our team” instead of “staff”.
+
+KEEP
+Fictional data, the calendar, the question guide, accessibility, reduced-motion support and GitHub Pages compatibility.
+
+DELIVERABLES
+Update the README. List every file you changed and summarise each change in one line.
+
+DEFINITION OF DONE
+Search the visible text of every screen for “staff”, “protocol”, “admin”, “version” and “inbox”, and report what you find. Test both search modes, a wrong date of birth, a future date and a scan that can’t be booked online. Re-run the earlier tests and report pass or fail.</pre>
         </div>
       </div>
 
       <div class="lesson-block" id="activity-2-prompt-3">
         <h3>Prompt 3 · Safety pre-screen and polish</h3>
-        <p>The final round combines several design notes from testing, adds a real-world safety step and asks for a design review against a named standard.</p>
+        <p>Bigger changes still work in one prompt when they’re numbered and the safety limits are stated explicitly. Naming a standard, such as Apple’s interface guidelines, gives the agent a concrete bar to review against.</p>
         <div class="prompt" data-copy-region>
           <div class="prompt-head"><h4>Activity 2 prompt 3</h4><button type="button" data-copy="activity-2-prompt-3-text" aria-label="Copy Activity 2 prompt 3" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
           <div class="copy-status" role="status"></div>
-          <pre id="activity-2-prompt-3-text" tabindex="0">Improve the booking flow and preparation content.
+          <pre id="activity-2-prompt-3-text" tabindex="0">ROLE
+Continue as the same engineer. Also act as an MRI-safety-aware content designer.
 
-Booking screen:
-- Show time slots as separate, bordered pill buttons in a grid, with a clearly selected state.
-- Show unavailable dates in plain grey instead of red with a strike-through.
-- Add a small, discreet grey “Load demo patient information” button under the requisition field.
+CONTEXT
+Patients need specific preparation instructions, and the MRI team needs safety answers before the scan. Today the confirmation page shows generic text, and nothing collects safety information.
 
-Pre-screen form (a new step between choosing a time and the confirmation):
-- Base it on common questions from real hospital MRI safety screening forms: devices and implants, health and pregnancy, and comfort on the day. Use Yes / No / Not sure answers.
-- A “Yes” on selected questions opens an optional text box whose note goes to the care team. Add a final comments box.
-- The booking is confirmed only when the patient selects “Send my Pre-Screen Form”.
-- Then show a short pop-up that looks like the instructions are being prepared, step by step.
+GOAL
+Add an MRI pre-screen form between choosing a time and confirming the booking. Use the answers to personalise the instructions.
 
-Confirmation:
-- Replace the generic “follow your team’s instructions” text with specific instructions for the exam, adapted from RadiologyInfo.org. Cite the source.
-- Personalise the instructions and checklist from the pre-screen answers. When an answer needs checking, say one of our team will call, and ask the patient to confirm the mobile number on file.
-- Let the patient change their date or time without filling in the form again.
-- Remove decorative illustrations that don’t help the patient.
+REQUIREMENTS
+1. Flow: Find your referral → Choose a time → Pre-screen form → Get ready. Update the progress steps.
 
-Check the design against Apple’s interface guidance (clear grouping, 44-pixel touch targets, no stretched controls), keep everything fictional and offline, and test the full flow on desktop and phone widths.</pre>
+2. Pre-screen form
+   - Base the questions on items common to real hospital MRI safety screening forms. Group them into “Devices and implants”, “Your health” and “On the day”.
+   - Each question has a compact Yes / No / Not sure control with equal-width segments, at least 44 px tall.
+   - On selected questions, a “Yes” reveals an optional text box whose note goes to the care team. “Not sure” does not.
+   - End with an optional “Anything else you’d like your care team to know?” box.
+   - Show progress (“8 of 13 answered”). List any unanswered questions on submit.
+   - The button reads “Send my Pre-Screen Form”. Sending it confirms the booking.
+
+3. Generation pop-up
+   After sending, show a modal that ticks through steps such as “Reading your pre-screen answers” and “Matching instructions to your MRI lumbar spine”, then opens the confirmation. Shorten it when reduced motion is on.
+
+4. Instructions
+   - Replace generic “follow your team’s instructions” text with exam-specific instructions, grouped into before the day, on the day, during the scan and after. Adapt them from RadiologyInfo.org and cite it.
+   - Add an instruction and a checklist item for each answer that needs action.
+   - For high-risk answers (pacemaker, stimulator, cochlear implant, aneurysm clip, metal in the eye, recent surgery, pregnancy), show “One of our team will call you”, list the topics, and ask the patient to confirm the mobile number on file or enter a different one.
+   - Show the patient’s notes back to them.
+
+5. Manage booking
+   Add “Change date or time”. It reopens the calendar with the current slot selected and saves without repeating the form.
+
+6. Design
+   - Show unavailable dates in plain grey, with no red or strike-through.
+   - Show time slots as bordered pill buttons in a grid, with a clear selected state.
+   - Add a small, discreet grey “Load demo patient information” button under the requisition field.
+   - Remove decorative illustrations that don’t help the patient.
+   - Review the result against Apple’s interface guidelines: clear grouping, no stretched controls and immediate feedback.
+
+CONSTRAINTS
+- Never state or imply that the patient is cleared as safe for MRI.
+- The form does not replace screening on the day.
+- Everything stays fictional, in memory and offline.
+
+DEFINITION OF DONE
+Test and report:
+- The booking can’t be confirmed until every question is answered.
+- “Yes” and “Not sure” behave differently.
+- Answers survive going back to change the time.
+- A pacemaker “Yes” produces the call-back and the phone confirmation.
+- Rescheduling keeps the answers.
+- Keyboard-only use works, and the layout works at 375 px.
+- Automated accessibility checks pass.</pre>
         </div>
       </div>
 
