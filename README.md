@@ -13,9 +13,9 @@ For a local preview that also tests hosting under a project path, run `python3 -
 - The V3 preview uses the static files in `assets/mri-guide-v3/`. Keep its endpoint empty for this workshop. After editing the static demo, regenerate `assets/mri-guide-v3.zip` with the same folder and files. Edit the workshop prompt in the `v3-upgrade-prompt` block.
 - Update the routes and resource lists in sections 3 and 5. Recheck links and access claims before changing the visible “Links last checked” date and its machine-readable `datetime`.
 
-## Add Activity 2
+## Activity 2
 
-Find `id="section-4"` in `index.html`. Each of the eight labeled rows has an `activity-2-` ID. Replace each “To be added” with the supplied material. For a supplied prompt, reuse an Activity 1 prompt block with a new unique `pre` ID and a matching `data-copy` value. Add an example or download link when its destination is ready. Remove the materials notice once all content has been added.
+Section 4 (`id="section-4"`) keeps the `activity-2-` IDs for its eight parts. The presenter demo is in `assets/mri-self-scheduling/` and the download is `assets/mri-self-scheduling.zip`. After editing the demo, regenerate the ZIP with the same folder and files. Edit the three prompts in their `activity-2-prompt-1-text`, `activity-2-prompt-2-text` and `activity-2-prompt-3-text` blocks.
 
 ## Publish with GitHub Pages
 

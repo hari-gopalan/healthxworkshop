@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MRI self-scheduling — Demo</title>
+  <meta name="description" content="Book your MRI appointment online and get ready for your scan. Demo with fictional data only.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="MRI self-scheduling, demo home">
+        <span class="brand-mri">MRI</span> self-scheduling
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="demo-pill">Demo</span>
+
+      <nav class="steps" aria-label="Booking progress">
+        <ol>
+          <li data-step="find"><span class="step-num">01</span><span class="step-label">Find your referral</span></li>
+          <li data-step="booking"><span class="step-num">02</span><span class="step-label">Choose a time</span></li>
+          <li data-step="prescreen"><span class="step-num">03</span><span class="step-label">Pre-screen form</span></li>
+          <li data-step="confirm"><span class="step-num">04</span><span class="step-label">Get ready</span></li>
+        </ol>
+      </nav>
+    </div>
+    <p class="sim-banner">
+      <strong>Demo:</strong> fictional patients only. Bookings and uploads are simulated and reset when you reload the page.
+    </p>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 1. FIND YOUR REFERRAL ============ -->
+    <section class="screen" id="screen-find" aria-labelledby="find-title">
+      <p class="eyebrow">01 / Find your referral</p>
+      <p class="screen-intro">Find your referral, then choose an appointment that suits you.</p>
+
+      <div class="card find-card">
+        <h1 id="find-title" tabindex="-1">Find your referral</h1>
+        <p class="muted center">Use the requisition number on your referral form, or your name and date of birth.</p>
+
+        <form id="find-form" novalidate>
+          <div id="find-message" class="form-message" role="alert" tabindex="-1"></div>
+
+          <div class="field">
+            <label for="req-input" class="field-label">Requisition number <span class="optional">(optional)</span></label>
+            <input id="req-input" name="requisition" type="text" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" placeholder="e.g. DEMO-024"
+                   aria-describedby="req-hint">
+            <p class="hint" id="req-hint">You'll find it at the top of your referral form.</p>
+            <button type="button" class="demo-fill" id="demo-fill">Load demo patient information</button>
+          </div>
+
+          <div id="name-group" class="name-group">
+            <p class="or-divider" aria-hidden="true"><span>or</span></p>
+            <div class="field-row">
+              <div class="field">
+                <label for="last-input" class="field-label">Last name</label>
+                <input id="last-input" name="family-name" type="text" autocomplete="family-name" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="first-input" class="field-label">First name <span class="optional">(optional)</span></label>
+                <input id="first-input" name="given-name" type="text" autocomplete="given-name" spellcheck="false">
+              </div>
+            </div>
+          </div>
+          <p id="req-mode-note" class="mode-note" role="status" aria-live="polite"></p>
+
+          <div class="field">
+            <label for="dob-input" class="field-label">Date of birth</label>
+            <input id="dob-input" name="bday" type="date" autocomplete="bday" min="1900-01-01" aria-describedby="dob-hint">
+            <p class="hint" id="dob-hint">Choose from the calendar or type it in.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Find my referral</button>
+        </form>
+
+        <button type="button" class="text-link upload-link" id="upload-link">Or upload a requisition</button>
+        <input type="file" id="upload-input" class="visually-hidden" tabindex="-1" aria-hidden="true"
+               accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff">
+
+        <div id="upload-panel" class="upload-panel" hidden tabindex="-1" aria-labelledby="upload-title"></div>
+
+        <p class="manage-hint">Already booked? Enter the same details to change your appointment.</p>
+
+        <details class="demo-hint">
+          <summary>Demo details to try</summary>
+          <ul>
+            <li><strong>DEMO-024</strong> with date of birth <strong>14 March 1985</strong> (Alex Morgan)</li>
+            <li>Last name <strong>Rivera</strong>, date of birth <strong>23 November 1990</strong></li>
+            <li><strong>DEMO-063</strong> with <strong>8 September 1979</strong> (a scan that can't be booked online)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 1b. NOT BOOKABLE ONLINE ============ -->
+    <section class="screen" id="screen-contact" aria-labelledby="contact-title" hidden>
+      <p class="eyebrow">02 / Choose a time</p>
+      <div class="card contact-card">
+        <h1 id="contact-title" tabindex="-1">Please call us to book this scan</h1>
+        <div id="contact-body"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-action="restart">Back to start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. CHOOSE A TIME ============ -->
+    <section class="screen" id="screen-booking" aria-labelledby="booking-title" hidden>
+      <p class="eyebrow">02 / Choose a time</p>
+      <div class="card booking-shell">
+        <h1 id="booking-title" tabindex="-1">Choose your MRI appointment</h1>
+        <div id="booking-req" class="req-strip"></div>
+        <p class="mode-note" id="reschedule-note" role="status"></p>
+
+        <div class="booking-grid">
+          <div class="booking-main">
+            <div class="calendar" id="calendar">
+              <div class="cal-head">
+                <button type="button" class="icon-btn" id="cal-prev" aria-label="Previous month">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                </button>
+                <h2 class="cal-title" id="cal-title" aria-live="polite"></h2>
+                <button type="button" class="icon-btn" id="cal-next" aria-label="Next month">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <table class="cal-grid" role="grid" aria-labelledby="cal-title" aria-describedby="cal-help">
+                <thead>
+                  <tr>
+                    <th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th>
+                    <th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th>
+                    <th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th>
+                    <th scope="col" abbr="Sunday">Sun</th>
+                  </tr>
+                </thead>
+                <tbody id="cal-body"></tbody>
+              </table>
+              <p class="visually-hidden" id="cal-help">Use arrow keys to move between dates, Page Up and Page Down to change month, and Enter or Space to select.</p>
+              <ul class="legend" aria-label="Calendar legend">
+                <li><span class="swatch swatch-available" aria-hidden="true"></span>Available</li>
+                <li><span class="swatch swatch-limited" aria-hidden="true"><i></i></span>Limited</li>
+                <li><span class="swatch swatch-unavailable" aria-hidden="true"></span>Unavailable</li>
+                <li><span class="swatch swatch-outside" aria-hidden="true"></span>Not bookable</li>
+              </ul>
+            </div>
+
+            <fieldset class="times" id="times">
+              <legend>Select a time</legend>
+              <div id="times-list" class="times-list"></div>
+            </fieldset>
+          </div>
+
+          <section class="summary card-inner" aria-labelledby="summary-title">
+            <h2 id="summary-title">Appointment summary</h2>
+            <dl class="summary-list" id="summary-list"></dl>
+            <p class="gate-note" id="book-gate" role="status" aria-live="polite"></p>
+            <button type="button" class="btn btn-primary btn-block" id="book-btn" aria-describedby="book-gate">Continue to pre-screen form</button>
+            <button type="button" class="btn btn-secondary btn-block" id="keep-btn" hidden>Keep my current time</button>
+            <p class="fine-print" id="book-fine">Next, a short MRI safety form. Your booking is confirmed when you send it. No payment is requested.</p>
+            <button type="button" class="text-link small" data-action="restart" id="not-you">Not you? Start again</button>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. PRE-SCREEN FORM ============ -->
+    <section class="screen" id="screen-prescreen" aria-labelledby="prescreen-title" hidden>
+      <p class="eyebrow">03 / Pre-screen form</p>
+      <div class="card screening">
+        <div class="screening-head">
+          <div>
+            <h1 id="prescreen-title" tabindex="-1">MRI pre-screen form</h1>
+            <p class="screening-intro">MRI uses a strong magnet, so we ask everyone these questions before their scan. Your answers shape your instructions.</p>
+          </div>
+          <p class="screening-progress" id="screening-progress" aria-live="polite"></p>
+        </div>
+        <div class="appt-strip" id="prescreen-appt"></div>
+        <form id="screening-form" novalidate>
+          <div id="screening-message" class="form-message" role="alert" tabindex="-1"></div>
+          <div id="screening-list"></div>
+          <div class="q-comments">
+            <label class="field-label" for="screening-comments">Anything else you'd like your care team to know? <span class="optional">(optional)</span></label>
+            <p class="hint" id="comments-hint">For example access needs, an interpreter, or questions about your scan.</p>
+            <textarea id="screening-comments" rows="3" maxlength="1000" aria-describedby="comments-hint"></textarea>
+          </div>
+          <div class="screening-submit">
+            <button type="submit" class="btn btn-primary" id="screening-send">Send my Pre-Screen Form</button>
+            <p class="fine-print">Sending confirms your booking. Demo: nothing is actually sent.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ 4. CONFIRMATION + PREPARATION ============ -->
+    <section class="screen" id="screen-confirm" aria-labelledby="confirm-title" hidden>
+      <nav class="tabs" aria-label="Appointment sections">
+        <a href="#appointment" class="tab" aria-current="true">My appointment</a>
+        <a href="#preparation" class="tab">Instructions</a>
+        <a href="#questions" class="tab">Questions</a>
+      </nav>
+
+      <div class="confirm-grid" id="appointment">
+        <div class="confirm-main">
+          <div class="confirm-badge" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booking confirmed (demo)</div>
+          <h1 id="confirm-title" tabindex="-1"></h1>
+          <p class="lede">Your MRI appointment and next steps, in one place.</p>
+          <div class="appt-card" id="appt-card"></div>
+        </div>
+        <div class="confirm-side">
+          <div class="extras">
+            <h2>Manage your booking</h2>
+            <ul class="extras-list">
+              <li><button type="button" data-action="reschedule"><span class="extra-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Change date or time</span><span class="muted">No new form needed</span></button></li>
+              <li><a href="#preparation"><span class="extra-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z M14 3v4h4"/></svg></span><span>Your instructions</span><span class="muted">On this page</span></a></li>
+              <li><button type="button" data-action="print"><span class="extra-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></span><span>Print this page</span><span class="muted">Keep a copy</span></button></li>
+              <li><button type="button" data-action="open-guide"><span class="extra-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span>Ask the question guide</span><span class="muted">FAQ answers</span></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="prep" id="preparation" tabindex="-1" aria-labelledby="prep-title" aria-busy="false">
+        <h2 id="prep-title" tabindex="-1">Your MRI instructions</h2>
+        <div id="prep-body"></div>
+      </section>
+
+      <div class="two-col">
+        <div>
+          <h2>Before your visit</h2>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+        <div id="questions" tabindex="-1">
+          <h2>Common questions</h2>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+
+      <div class="actions confirm-actions">
+        <button type="button" class="btn btn-secondary" data-action="restart">Book another appointment</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong id="prototype-notice">Learning prototype: clinical review required before patient use.</strong></p>
+    <p>Fictional patients and locations · Nothing is sent, stored or charged.</p>
+  </footer>
+
+  <!-- Instruction generation pop-up -->
+  <dialog id="gen-dialog" class="gen-dialog" aria-labelledby="gen-title" aria-describedby="gen-steps">
+    <div class="generating">
+      <p class="gen-title" id="gen-title"><span class="spinner" aria-hidden="true"></span>Preparing your instructions…</p>
+      <ol class="gen-steps" id="gen-steps"></ol>
+      <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </dialog>
+
+  <!-- Appointment details dialog -->
+  <dialog id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-head">
+      <h2 id="details-title">Appointment details</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close appointment details">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <dl class="details-list" id="details-list"></dl>
+  </dialog>
+
+  <!-- Question guide -->
+  <button type="button" class="guide-launcher" id="guide-launcher" aria-expanded="false" aria-controls="guide-panel">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20c4.97 0 9-3.580 9-8s-4.03-8-9-8-9 3.58-9 8c0 1.8.67 3.46 1.8 4.8L4 20l4.2-1.1c1.18.7 2.5 1.1 3.8 1.1z"/></svg>
+    <span class="launcher-label">Questions?</span>
+  </button>
+
+  <div class="guide-panel" id="guide-panel" role="dialog" aria-modal="false" aria-labelledby="guide-title" hidden>
+    <div class="guide-head">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20c4.97 0 9-3.58 9-8s-4.03-8-9-8-9 3.58-9 8c0 1.8.67 3.46 1.8 4.8L4 20l4.2-1.1c1.18.7 2.5 1.1 3.8 1.1z"/></svg>
+      <h2 id="guide-title">MRI question guide</h2>
+      <span class="guide-badge">FAQ answers</span>
+      <button type="button" class="icon-btn icon-btn-inverse" id="guide-close" aria-label="Close question guide">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="guide-log" id="guide-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Question guide conversation"></div>
+    <form class="guide-form" id="guide-form" autocomplete="off">
+      <label for="guide-input" class="visually-hidden">Ask a question</label>
+      <input id="guide-input" type="text" placeholder="Ask a question…" maxlength="300">
+      <button type="submit" class="icon-btn" aria-label="Send question">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+      </button>
+    </form>
+    <p class="guide-foot">Answers come from this site's FAQ only. Not medical advice.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/ai-integration.js"></script>
+  <script src="js/question-guide.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
