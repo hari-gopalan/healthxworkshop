@@ -180,3 +180,10 @@ tbody tr:last-child > * { border-bottom: 0; }
 .version-panel > p { max-width: 72ch; margin-top: .45rem; }
 .version-panel > .prompt { margin-top: 1rem; }
 .open-app-steps > li { margin-block: .65rem; }
+
+.demo-toolbar { display: flex; justify-content: flex-end; padding-bottom: .45rem; }
+.demo-enlarge { min-height: 2.75rem; padding: .45rem .75rem; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); font: 700 .85rem var(--sans); cursor: pointer; }
+.demo-enlarge:hover { background: var(--gold-light); }
+.demo-viewer.is-enlarged .demo-frame { height: max(46rem, 88vh); }
+.demo-viewer:fullscreen { display: flex; flex-direction: column; padding: .6rem; background: var(--paper); }
+.demo-viewer:fullscreen .demo-frame { flex: 1; height: auto; min-height: 0; }

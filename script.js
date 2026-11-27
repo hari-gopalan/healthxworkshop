@@ -173,3 +173,40 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     }
   });
 }
+
+for (const viewer of document.querySelectorAll('.demo-viewer')) {
+  const toolbar = viewer.querySelector('.demo-toolbar');
+  const button = toolbar.querySelector('.demo-enlarge');
+  const details = viewer.closest('details');
+
+  function updatePreviewButton() {
+    const enlarged = document.fullscreenElement === viewer || viewer.classList.contains('is-enlarged');
+    button.textContent = enlarged ? 'Return to normal size' : 'Enlarge preview';
+  }
+
+  button.addEventListener('click', async () => {
+    if (document.fullscreenElement === viewer) {
+      await document.exitFullscreen();
+    } else if (viewer.classList.contains('is-enlarged')) {
+      viewer.classList.remove('is-enlarged');
+    } else if (document.fullscreenEnabled && viewer.requestFullscreen) {
+      try {
+        await viewer.requestFullscreen();
+      } catch {
+        viewer.classList.add('is-enlarged');
+      }
+    } else {
+      viewer.classList.add('is-enlarged');
+    }
+    updatePreviewButton();
+  });
+
+  document.addEventListener('fullscreenchange', updatePreviewButton);
+  details.addEventListener('toggle', () => {
+    if (!details.open) {
+      viewer.classList.remove('is-enlarged');
+      updatePreviewButton();
+    }
+  });
+  toolbar.hidden = false;
+}
