@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Health X 26 workshop companion. Learn to write prompts, build an MRI FAQ prototype and get started with coding agents.">
-  <meta name="theme-color" content="#dfba58">
+  <meta name="theme-color" content="#064733">
   <title>A Glimpse into the Future: Building Applications to Solve Everyday Problems</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/healthx26-ribbon-x.png">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/healthx26-ribbon-x.svg">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=emerald-planner">
+  <script src="./script.js?v=stack-checklist-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to workshop content</a>
@@ -38,8 +37,9 @@
       <a href="#section-1" aria-label="1. Basic prompt construction" aria-current="location"><span>01</span> <strong>Basic prompts</strong></a>
       <a href="#section-2" aria-label="2. Activity 1: Build an MRI FAQ"><span>02</span> <strong>Build an MRI FAQ</strong></a>
       <a href="#section-3" aria-label="3. Introduction to coding agents"><span>03</span> <strong>Coding agents</strong></a>
-      <a href="#section-4" aria-label="4. Activity 2: Build a better version"><span>04</span> <strong>Build a better version</strong></a>
-      <a href="#section-5" aria-label="5. Resources and free learning"><span>05</span> <strong>Resources</strong></a>
+      <a href="#section-4" aria-label="4. Planning a more complex app"><span>04</span> <strong>Plan an app</strong></a>
+      <a href="#section-5" aria-label="5. Activity 2: Build a better version"><span>05</span> <strong>Build a better version</strong></a>
+      <a href="#section-6" aria-label="6. Resources and free learning"><span>06</span> <strong>Resources</strong></a>
     </div>
   </nav>
   <main class="wrap" id="main" tabindex="-1">
@@ -497,25 +497,158 @@ Deliver the updated files, setup instructions and tests for successful search, m
     </section>
     <section class="chapter" id="section-4" aria-labelledby="heading-4">
       <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">04</span><a href="#section-4" aria-label="Direct link to section 4">Section link <span aria-hidden="true">↗</span></a></div>
-      <div class="chapter-body"><h2 id="heading-4">Activity 2: Build a better version</h2>
+      <div class="chapter-body" id="building-more-complex-apps">
+        <h2 id="heading-4">Planning a more complex app</h2>
+        <p class="lede">Start with one task. What does the person see on screen, and what needs to happen behind the scenes?</p>
+
+        <figure class="stack-guide">
+          <figcaption>Three ways an app can run</figcaption>
+          <div class="stack-row">
+            <div><h3>Runs in the browser</h3><p>A public FAQ or a practice booking app with made-up details.</p></div>
+            <ul class="stack-flow" aria-label="Browser-only stack">
+              <li><span><strong>Website host</strong><small>e.g. GitHub Pages</small></span></li>
+              <li><span><strong>Browser</strong><small>Screens and rules run here</small></span></li>
+            </ul>
+          </div>
+          <div class="stack-row">
+            <div><h3>Uses a shared service</h3><p>People sign in or see updates made by others.</p></div>
+            <ul class="stack-flow" aria-label="Managed back-end stack">
+              <li><span><strong>Browser</strong><small>Web app</small></span></li>
+              <li><span><strong>Sign-in and shared records</strong><small>e.g. Supabase</small></span></li>
+            </ul>
+          </div>
+          <div class="stack-row">
+            <div><h3>Uses a custom server</h3><p>The app applies its own rules or connects to another system.</p></div>
+            <ul class="stack-flow" aria-label="Custom back-end stack">
+              <li><span><strong>Browser</strong><small>Web app</small></span></li>
+              <li><span><strong>Server checks rules</strong><small>e.g. Express</small></span></li>
+              <li><span><strong>Database saves records</strong><small>e.g. PostgreSQL</small></span></li>
+            </ul>
+          </div>
+        </figure>
+
+        <h3>Five questions before you build</h3>
+        <dl class="prompt-parts">
+          <div><dt>Who uses it?</dt><dd>Pick one job the app should help someone finish. Sketch the screens they’ll use.</dd></div>
+          <div><dt>What needs saving?</dt><dd>Collect only what the task needs. Decide where it goes and when to delete it.</dd></div>
+          <div><dt>Who gets access?</dt><dd>Decide who can see or change each record. Keep passwords and private keys out of public code.</dd></div>
+          <div><dt>What could go wrong?</dt><dd>Try a mistake and a service outage. Test on a phone and with a keyboard. Decide when to ask a person for help.</dd></div>
+          <div><dt>Who keeps it running?</dt><dd>Name who will pay for hosting, fix problems, and restore records if needed.</dd></div>
+        </dl>
+
+        <section class="lesson-block stack-planner" id="stack-planner" aria-labelledby="stack-planner-title" hidden>
+          <h3 id="stack-planner-title">What does your app need?</h3>
+          <p>Choose where your app runs and what it needs. The suggested tools update as you go.</p>
+          <div class="stack-planner-layout">
+            <form id="stack-planner-form">
+              <fieldset>
+                <legend>Where will people use it?</legend>
+                <label><input type="radio" name="platform" value="web" checked> <span>Website</span></label>
+                <label><input type="radio" name="platform" value="mobile"> <span>Installed phone app</span></label>
+                <label><input type="radio" name="platform" value="internal"> <span>Internal team tool</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>Where should information go?</legend>
+                <label><input type="radio" name="storage" value="none" checked> <span>No saved records</span></label>
+                <label><input type="radio" name="storage" value="device"> <span>Save on this device</span></label>
+                <label><input type="radio" name="storage" value="shared"> <span>Save or read shared records</span></label>
+              </fieldset>
+              <fieldset>
+                <legend>What else does it need?</legend>
+                <label><input type="checkbox" name="accounts"> <span>Sign-in or staff-only screens</span></label>
+                <label><input type="checkbox" name="server"> <span>Connect to a private system</span></label>
+                <label><input type="checkbox" name="rules"> <span>Shared rules (e.g. no double booking)</span></label>
+                <label><input type="checkbox" name="uploads"> <span>Upload and keep files</span></label>
+                <label><input type="checkbox" name="reminders"> <span>Send email reminders</span></label>
+                <label><input type="checkbox" name="search"> <span>Search content or records</span></label>
+                <label><input type="checkbox" name="ai"> <span>Use a hosted AI service</span></label>
+                <label><input type="checkbox" name="monitoring"> <span>Track errors and outages</span></label>
+                <label><input type="checkbox" name="sensitive"> <span>Patient or sensitive information</span></label>
+              </fieldset>
+              <button class="planner-reset" type="reset">Reset choices</button>
+            </form>
+
+            <div class="stack-plan" aria-labelledby="stack-plan-title">
+              <h4 id="stack-plan-title">Suggested starting point</h4>
+              <p class="stack-plan-summary" role="status" id="stack-plan-summary"></p>
+              <p class="stack-plan-care" data-plan-feature="sensitive" hidden><strong>Sensitive information.</strong> Use organization-approved storage and hosting configured to meet applicable privacy rules and your organization’s security, data location, and retention requirements. Confirm access, deletion, and backup procedures with your privacy and security teams. Involve clinical staff if the app affects care. <a href="https://privacy.gov.ph/pips-and-pics/5-pillars-of-compliance/">Philippines National Privacy Commission guidance</a>.</p>
+              <div data-plan-platform="web">
+                <h5>What people use</h5>
+                <p>Start with HTML, CSS and JavaScript. Consider <a href="https://react.dev/learn">React</a> if many screens reuse the same forms or controls.</p>
+              </div>
+              <div data-plan-platform="mobile" hidden>
+                <h5>What people use</h5>
+                <p>Consider <a href="https://docs.expo.dev/">Expo with React Native</a> or <a href="https://docs.flutter.dev/">Flutter</a> for an installed iPhone and Android app. Plan for distribution and updates.</p>
+              </div>
+              <div data-plan-platform="internal" hidden>
+                <h5>What people use</h5>
+                <p>Consider an internal web app or a low-code tool such as <a href="https://learn.microsoft.com/en-us/power-apps/powerapps-overview">Microsoft Power Apps</a> if your organization already supports it.</p>
+              </div>
+              <div data-plan="static">
+                <h5>Hosting</h5>
+                <p>Run the app logic on the user’s device. <span id="stack-public-host">For a public website, consider <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> to publish the web files.</span></p>
+              </div>
+              <div data-plan="managed" hidden>
+                <h5>Managed back end</h5>
+                <p>Consider a managed service such as <a href="https://supabase.com/docs/guides/getting-started/architecture">Supabase</a> for sign-in, shared records, or file storage.</p>
+              </div>
+              <div data-plan="server" hidden>
+                <h5>Server logic and hosting</h5>
+                <p>Run private connections and shared rules on a server. Consider a small managed function, or an <a href="https://expressjs.com/">Express</a> app on a host such as <a href="https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run">Cloud Run</a> if you need more control.</p>
+              </div>
+              <div data-plan-storage="none">
+                <h5>Database</h5>
+                <p>If you only show content or use answers for one visit, skip the database. File uploads and reminders may still need separate services.</p>
+              </div>
+              <div data-plan-storage="device" hidden>
+                <h5>On-device storage</h5>
+                <p id="stack-browser-storage">For a browser-based app, consider <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">IndexedDB</a> for non-sensitive records. Clearing browser data can remove them.</p>
+                <p id="stack-mobile-storage" hidden>For an installed app, consider <a href="https://sqlite.org/whentouse.html">SQLite</a> for local records. It won’t share them across phones on its own.</p>
+              </div>
+              <div data-plan-storage="shared" hidden>
+                <h5>Shared database options</h5>
+                <ul>
+                  <li><a href="https://www.postgresql.org/about/">PostgreSQL</a> fits records that relate to each other, such as appointments, locations and time slots. <a href="https://supabase.com/docs/guides/database/overview">Supabase</a> is one way to use hosted PostgreSQL.</li>
+                  <li><a href="https://dev.mysql.com/doc/refman/en/what-is-mysql.html">MySQL</a> is another option for related records, especially if your team already supports it.</li>
+                  <li><a href="https://firebase.google.com/docs/firestore">Cloud Firestore</a> is worth considering for separate items, such as notes or checklists, that update live across devices.</li>
+                </ul>
+              </div>
+              <p class="stack-plan-care" data-plan-feature="accounts" hidden><strong>Sign-in.</strong> Use your organization’s sign-in system or a service such as <a href="https://supabase.com/docs/guides/auth">Supabase Auth</a>. Check each person’s permissions on the server before showing or changing a private record.</p>
+              <p class="stack-plan-care" data-plan-feature="uploads" hidden><strong>Files.</strong> Store PDFs and images in a private file service, such as <a href="https://supabase.com/docs/guides/storage">Supabase Storage</a>. Decide who can open them and when to delete them.</p>
+              <p class="stack-plan-care" data-plan-feature="reminders" hidden><strong>Reminders.</strong> Use a scheduled task and an email service to send messages when the app is closed. Keep medical details out of the message.</p>
+              <p class="stack-plan-care" data-plan-feature="search" hidden><strong>Search.</strong> Filter small lists in the app. For shared records, start with search built into the database, such as <a href="https://www.postgresql.org/docs/current/textsearch.html">PostgreSQL full-text search</a>.</p>
+              <p class="stack-plan-care" data-plan-feature="ai" hidden><strong>AI.</strong> Call the approved provider from the server so the private key stays private. Decide what may be sent, set spending limits, and review outputs before people rely on them. <a href="https://owasp.org/projects/top-10-for-large-language-model-applications">OWASP AI security guidance</a>.</p>
+              <p class="stack-plan-care" data-plan-feature="monitoring" hidden><strong>Monitoring.</strong> Use error reporting and uptime alerts. Decide who receives alerts, and keep personal information out of logs.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="callout">
+          <strong>For Activity 2</strong>
+          <p>The demo uses made-up referrals and appointment times. In a real app, two people could try to book the same slot. A shared server would check who got it first. Bring in clinical, privacy, and security teams before using real patient information.</p>
+        </aside>
+        <details>
+          <summary>Tech terms and sources</summary>
+          <p>The <strong>front end</strong> is what people see and use. A <strong>back end</strong> runs shared rules behind the scenes. A <strong>database</strong> saves records. An <strong>API</strong> lets apps ask each other for information or actions. The tools that do these jobs make up a <strong>tech stack</strong>.</p>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction">MDN · Introduction to the server side</a></li>
+            <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Docs · What is GitHub Pages?</a></li>
+            <li><a href="https://supabase.com/docs/guides/getting-started/architecture">Supabase · Architecture</a>, <a href="https://expressjs.com/">Express</a>, and <a href="https://www.postgresql.org/about/">PostgreSQL</a></li>
+            <li><a href="https://devguide.owasp.org/en/04-design/02-web-app-checklist/01-secure-by-default/">OWASP · Secure by Default</a></li>
+            <li><a href="https://privacy.gov.ph/pips-and-pics/5-pillars-of-compliance/">Philippines National Privacy Commission · Privacy risk assessment and safeguards</a></li>
+            <li><a href="https://www.w3.org/WAI/test-evaluate/preliminary/">W3C WAI · Easy Checks for web accessibility</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section class="chapter" id="section-5" aria-labelledby="heading-5">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">05</span><a href="#section-5" aria-label="Direct link to section 5">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-5">Activity 2: Build a better version</h2>
       <p class="lede">Use a coding agent to grow a single-page idea into a multi-step, patient-facing app: write a detailed brief, test the result, then improve it with focused follow-up prompts.</p>
 
       <div class="lesson-block" id="activity-2-objective">
         <h3>Objective</h3>
         <p>Build a static MRI booking and preparation demo with a coding agent. Practise three habits that make agent work reliable: give a detailed brief, ask the agent to test its own work, and iterate with one clear change request at a time.</p>
-      </div>
-
-      <div class="lesson-block" id="activity-2-demo">
-        <h3>Presenter demonstration</h3>
-        <p>Try the finished app. Use <strong>Load demo patient information</strong> on the first screen, choose a time, answer the pre-screen form, then use <strong>Change date or time</strong> on the confirmation page. Answer “Yes” to the pacemaker question to see the call-back flow.</p>
-        <details class="demo-preview">
-          <summary>Open interactive MRI self-scheduling demo</summary>
-          <div class="demo-viewer">
-            <div class="demo-toolbar" hidden><button class="demo-enlarge" type="button">Enlarge preview</button></div>
-            <iframe class="demo-frame" title="MRI self-scheduling — interactive workshop prototype" src="./assets/mri-self-scheduling/index.html" loading="lazy" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
-          </div>
-        </details>
-        <p class="demo-note">Learning prototype. Clinical review required before patient use. All patients, providers and availability are fictional. Bookings, uploads and form answers stay on this device and reset on reload.</p>
       </div>
 
       <div class="lesson-block" id="activity-2-brief">
@@ -531,7 +664,8 @@ Deliver the updated files, setup instructions and tests for successful search, m
 
       <div class="lesson-block" id="activity-2-prompt-1">
         <h3>Prompt 1 · The starting brief</h3>
-        <p>Each prompt follows the same structure: a <strong>role</strong>, the <strong>context</strong> and <strong>goal</strong>, numbered <strong>requirements</strong>, firm <strong>constraints</strong>, the <strong>deliverables</strong>, and a <strong>definition of done</strong> that tells the agent how to test and report its work. The first prompt also asks for a plan before any code, so you can catch a misunderstanding early.</p>
+        <p>Copy Prompt 1 into your coding agent and send it. Read the plan when it appears. While you wait, follow the presenter demo below.</p>
+        <p>The prompt tells the agent what to build, what to avoid, and how to check its work. It asks for a plan first so you can catch misunderstandings before any files change.</p>
         <div class="prompt" data-copy-region>
           <div class="prompt-head"><h4>Activity 2 prompt 1</h4><button type="button" data-copy="activity-2-prompt-1-text" aria-label="Copy Activity 2 prompt 1" hidden>Copy <span aria-hidden="true">⧉</span></button></div>
           <div class="copy-status" role="status"></div>
@@ -592,6 +726,19 @@ Test and report pass or fail for:
 - keyboard-only use and a 375 px phone layout
 List anything you could not test.</pre>
         </div>
+      </div>
+
+      <div class="lesson-block" id="activity-2-demo">
+        <h3>Presenter demonstration</h3>
+        <p>While your agent works on its plan, I’ll show the version I built. To follow along, use <strong>Load demo patient information</strong> on the first screen, choose a time, answer the pre-screen form, then use <strong>Change date or time</strong> on the confirmation page. Answer “Yes” to the pacemaker question to see the call-back flow.</p>
+        <details class="demo-preview">
+          <summary>Open interactive MRI self-scheduling demo</summary>
+          <div class="demo-viewer">
+            <div class="demo-toolbar" hidden><button class="demo-enlarge" type="button">Enlarge preview</button></div>
+            <iframe class="demo-frame" title="MRI self-scheduling — interactive workshop prototype" src="./assets/mri-self-scheduling/index.html" loading="lazy" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </div>
+        </details>
+        <p class="demo-note">Learning prototype. Clinical review required before patient use. All patients, providers and availability are fictional. Bookings, uploads and form answers stay on this device and reset on reload.</p>
       </div>
 
       <div class="lesson-block" id="activity-2-prompt-2">
@@ -716,9 +863,9 @@ Test and report:
       </div>
       </div>
     </section>
-    <section class="chapter" id="section-5" aria-labelledby="heading-5">
-      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">05</span><a href="#section-5" aria-label="Direct link to section 5">Section link <span aria-hidden="true">↗</span></a></div>
-      <div class="chapter-body"><h2 id="heading-5">Resources and free learning</h2>
+    <section class="chapter" id="section-6" aria-labelledby="heading-6">
+      <div class="chapter-rail"><span class="chapter-number" aria-hidden="true">06</span><a href="#section-6" aria-label="Direct link to section 6">Section link <span aria-hidden="true">↗</span></a></div>
+      <div class="chapter-body"><h2 id="heading-6">Resources and free learning</h2>
       <p class="lede">Start with AI literacy, try a small build, then practise checking the result.</p>
       <p class="checked-date">Links last checked <time datetime="2026-11-27">November 27, 2026</time>. Course and documentation access is separate from accounts, subscriptions or usage credits needed to run an AI tool.</p>
       <div class="resource-group">

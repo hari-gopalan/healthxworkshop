@@ -210,3 +210,47 @@ for (const viewer of document.querySelectorAll('.demo-viewer')) {
   });
   toolbar.hidden = false;
 }
+
+const stackPlanner = document.getElementById('stack-planner');
+const stackForm = document.getElementById('stack-planner-form');
+const stackSummary = document.getElementById('stack-plan-summary');
+const publicHost = document.getElementById('stack-public-host');
+const browserStorage = document.getElementById('stack-browser-storage');
+const mobileStorage = document.getElementById('stack-mobile-storage');
+const stackFeatures = stackPlanner.querySelectorAll('[data-plan-feature]');
+const stackPlans = stackPlanner.querySelectorAll('[data-plan]');
+const stackStorage = stackPlanner.querySelectorAll('[data-plan-storage]');
+const stackPlatforms = stackPlanner.querySelectorAll('[data-plan-platform]');
+const platformNames = {
+  web: 'Website',
+  mobile: 'Installed phone app',
+  internal: 'Internal team tool'
+};
+
+function updateStackPlan() {
+  const choices = new FormData(stackForm);
+  const storage = choices.get('storage');
+  const platform = choices.get('platform');
+  let plan = 'static';
+  if (['server', 'rules', 'reminders', 'ai'].some(feature => choices.has(feature))) plan = 'server';
+  else if (choices.has('accounts') || choices.has('uploads') || storage === 'shared') plan = 'managed';
+
+  for (const panel of stackPlatforms) panel.hidden = panel.dataset.planPlatform !== platform;
+  for (const panel of stackPlans) panel.hidden = panel.dataset.plan !== plan;
+  for (const panel of stackStorage) panel.hidden = panel.dataset.planStorage !== storage;
+  for (const panel of stackFeatures) panel.hidden = !choices.has(panel.dataset.planFeature);
+  publicHost.hidden = platform !== 'web' || choices.has('sensitive');
+  browserStorage.hidden = platform === 'mobile';
+  mobileStorage.hidden = platform !== 'mobile';
+
+  const storageName = { none: '', device: ' · On-device storage', shared: ' · Shared database' };
+  const planName = { static: 'Runs on the user’s device', managed: 'Managed back end', server: 'Server logic' };
+  const summary = [platformNames[platform], planName[plan]].join(' · ') + storageName[storage];
+  if (stackSummary.textContent !== summary) stackSummary.textContent = summary;
+}
+
+stackForm.addEventListener('change', updateStackPlan);
+stackForm.addEventListener('reset', () => requestAnimationFrame(updateStackPlan));
+window.addEventListener('pageshow', updateStackPlan);
+updateStackPlan();
+stackPlanner.hidden = false;

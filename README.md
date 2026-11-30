@@ -6,16 +6,16 @@ For a local preview that also tests hosting under a project path, run `python3 -
 
 ## Update workshop content
 
-- Edit the sections directly in `index.html`. Keep `section-1` through `section-5` stable so existing links and navigation keep working.
+- Edit the sections directly in `index.html`. Keep `section-1` through `section-6` stable so existing links and navigation keep working.
 - Update prompts inside their existing `pre` elements. Each Copy button uses its `data-copy` attribute to find the element with the matching ID. Keep each prompt in a single place and encode literal `<` and `&` as HTML entities when editing. The clipboard receives the decoded text.
 - The prompt builder reads its labels and fields from `index.html` and assembles the result locally in `script.js`. Appearance and responsive layouts are in `styles.css`.
 - The Activity 1 previews and downloads use `assets/mri-explainer-v1.html` and `assets/mri-explainer-v2.html`. To replace either example, update its file and test both controls. Edit the V2 upgrade prompt in the `v2-upgrade-prompt` block in `index.html`.
 - The V3 preview uses the static files in `assets/mri-guide-v3/`. Keep its endpoint empty for this workshop. After editing the static demo, regenerate `assets/mri-guide-v3.zip` with the same folder and files. Edit the workshop prompt in the `v3-upgrade-prompt` block.
-- Update the routes and resource lists in sections 3 and 5. Recheck links and access claims before changing the visible “Links last checked” date and its machine-readable `datetime`.
+- Update the routes and resource lists in sections 3 and 6. Recheck links and access claims before changing the visible “Links last checked” date and its machine-readable `datetime`.
 
 ## Activity 2
 
-Section 4 (`id="section-4"`) keeps the `activity-2-` IDs for its eight parts. The presenter demo is in `assets/mri-self-scheduling/` and the download is `assets/mri-self-scheduling.zip`. After editing the demo, regenerate the ZIP with the same folder and files. Edit the three prompts in their `activity-2-prompt-1-text`, `activity-2-prompt-2-text` and `activity-2-prompt-3-text` blocks.
+Section 5 (`id="section-5"`) keeps the `activity-2-` IDs for its eight parts. The presenter demo is in `assets/mri-self-scheduling/` and the download is `assets/mri-self-scheduling.zip`. After editing the demo, regenerate the ZIP with the same folder and files. Edit the three prompts in their `activity-2-prompt-1-text`, `activity-2-prompt-2-text` and `activity-2-prompt-3-text` blocks.
 
 ## Publish with GitHub Pages
 
