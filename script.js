@@ -4,42 +4,27 @@ const navigation = document.querySelector('.section-nav');
 const sectionLinks = Array.from(navigation.querySelectorAll('a'));
 const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 
-function updateCurrentSection() {
-  const marker = navigation.getBoundingClientRect().bottom + 28;
-  let active = sections[0];
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top > marker) break;
-    active = section;
-  }
-  const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  if (nearBottom && window.scrollY > 0) active = sections.at(-1);
-  for (const link of sectionLinks) {
-    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
+const hero = document.getElementById('top');
+const compactOffset = 24;
+let activeSection = sections[0];
+let scrollFrame;
+
+function updateCompactNavigation() {
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  // Give the sticky header room to resize without toggling at its own boundary.
+  if (heroBottom <= -compactOffset) navigation.classList.add('is-compact');
+  else if (heroBottom >= 0) navigation.classList.remove('is-compact');
 }
 
-let scrollFrame;
 function scheduleNavigationUpdate() {
   if (scrollFrame) return;
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = null;
-    updateCurrentSection();
+    updateCompactNavigation();
   });
 }
 window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
 window.addEventListener('resize', scheduleNavigationUpdate);
-window.addEventListener('hashchange', scheduleNavigationUpdate);
-window.addEventListener('pageshow', scheduleNavigationUpdate);
-updateCurrentSection();
-
-function openLinkedRoute() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
-}
-
-window.addEventListener('hashchange', openLinkedRoute);
-openLinkedRoute();
 
 const versionSelect = document.getElementById('mri-version');
 const versionPanels = Array.from(document.querySelectorAll('.version-panel'));
@@ -49,24 +34,12 @@ function showVersion(id) {
   for (const panel of versionPanels) panel.hidden = panel.id !== id;
 }
 
-function showLinkedVersion() {
-  const target = document.getElementById(location.hash.slice(1));
-  const panel = target?.closest('.version-panel');
-  if (!panel) return;
-  const wasHidden = panel.hidden;
-  showVersion(panel.id);
-  if (wasHidden) target.scrollIntoView();
-}
-
 versionSelect.addEventListener('change', () => {
   showVersion(versionSelect.value);
   history.replaceState(history.state, '', '#' + versionSelect.value);
 });
-window.addEventListener('hashchange', showLinkedVersion);
-window.addEventListener('pageshow', showLinkedVersion);
 versionSelect.closest('.version-picker').hidden = false;
 showVersion(versionSelect.value);
-showLinkedVersion();
 
 const builder = document.getElementById('prompt-builder');
 const fields = Array.from(builder.querySelectorAll('.builder-fields textarea'));
@@ -156,6 +129,16 @@ function selectForManualCopy(source) {
   selection.addRange(range);
 }
 
+const copyConfirmation = document.getElementById('copy-confirmation');
+let copyTrigger;
+
+copyConfirmation.addEventListener('click', event => {
+  if (event.target === copyConfirmation) copyConfirmation.close();
+});
+copyConfirmation.addEventListener('close', () => {
+  copyTrigger?.focus({ preventScroll: true });
+});
+
 for (const button of document.querySelectorAll('[data-copy]')) {
   button.hidden = false;
   button.addEventListener('click', async () => {
@@ -166,10 +149,19 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 
     try {
       await navigator.clipboard.writeText(value);
-      status.textContent = 'Copied to clipboard.';
     } catch {
       selectForManualCopy(source);
       status.textContent = 'Copy the selected text with Ctrl+C, Command+C, or your device’s Copy menu. You can also select the text yourself.';
+      return;
+    }
+
+    if (typeof copyConfirmation.showModal === 'function') {
+      if (!copyConfirmation.open) {
+        copyTrigger = button;
+        copyConfirmation.showModal();
+      }
+    } else {
+      status.textContent = 'Copied to clipboard.';
     }
   });
 }
@@ -254,3 +246,33 @@ stackForm.addEventListener('reset', () => requestAnimationFrame(updateStackPlan)
 window.addEventListener('pageshow', updateStackPlan);
 updateStackPlan();
 stackPlanner.hidden = false;
+
+function showLinkedSection(moveFocus = false) {
+  const target = document.getElementById(location.hash.slice(1));
+  activeSection = target?.closest('.chapter') ?? (target ? activeSection : sections[0]);
+
+  for (const section of sections) section.hidden = section !== activeSection;
+  for (const link of sectionLinks) {
+    if (link.hash === '#' + activeSection.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+
+  const version = target?.closest('.version-panel');
+  if (version) showVersion(version.id);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (target === activeSection) {
+    if (moveFocus) {
+      document.getElementById(activeSection.getAttribute('aria-labelledby')).focus({ preventScroll: true });
+    }
+    const heroEnd = Math.ceil(hero.getBoundingClientRect().bottom + window.scrollY);
+    window.scrollTo(0, heroEnd + compactOffset);
+  } else if (target) {
+    target.scrollIntoView();
+  } else if (!location.hash) {
+    window.scrollTo(0, 0);
+  }
+  updateCompactNavigation();
+}
+
+window.addEventListener('hashchange', () => showLinkedSection(true));
+showLinkedSection();

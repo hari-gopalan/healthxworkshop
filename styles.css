@@ -219,3 +219,26 @@ tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 48rem) {
   .stack-planner-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.copy-confirmation { width: min(24rem, calc(100% - 2rem)); padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); }
+.copy-confirmation::backdrop { background: #172a2166; }
+.copy-confirmation form { padding: 1.25rem; }
+.copy-confirmation h2 { font-size: 1.85rem; }
+.copy-confirmation p { margin-top: .55rem; }
+.copy-confirmation button { display: block; margin: 1rem 0 0 auto; padding: .4rem .8rem; min-height: 2.75rem; border: 1px solid var(--hero-background); background: var(--hero-background); color: var(--paper); font: 700 .9rem var(--sans); cursor: pointer; }
+.copy-confirmation:not([open]) { display: none; }
+
+.section-nav.is-compact .nav-inner { min-height: 3.2rem; }
+.section-nav.is-compact .nav-inner a { padding-block: .35rem; }
+.chapter-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+.chapter-pager a { display: flex; flex-direction: column; justify-content: center; gap: .25rem; min-height: 4rem; padding: .65rem .85rem; border: 1px solid var(--line); background: var(--surface); text-decoration: none; line-height: 1.32; }
+.chapter-pager a:hover { background: var(--mint); }
+.chapter-pager a span { color: var(--muted); font-size: .8rem; }
+.chapter-pager a strong { font-size: .95rem; }
+.chapter-pager .chapter-pager-next { align-items: flex-end; text-align: right; background: var(--surface-tint); }
+@media (max-width: 37rem) {
+  .section-nav.is-compact .nav-inner a { gap: .12rem; }
+  .chapter-pager { gap: .45rem; }
+  .chapter-pager a { padding-inline: .55rem; }
+  .chapter-pager a strong { font-size: .84rem; }
+}
